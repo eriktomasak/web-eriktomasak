@@ -168,3 +168,23 @@ function start(){var g=D.querySelector('#hd3root #produkty .grid2');
  vsetko();new MutationObserver(function(){vsetko();setTimeout(spanok,400)}).observe(D.documentElement,{attributes:true,attributeFilter:['lang']});[800,2500,6000].forEach(function(x){setTimeout(vsetko,x)})}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start();
 })();
+
+/* ET-ZVUK-UKAZKY (1. 1. 2027): tlačidlo Vypočuť na /human-design-2 hrá skutočnú nahrávku (MP3).
+   Pôvodný zvuk skladal prehliadač: bol veľmi tichý a iPhone ho pri tichom režime stlmí. Pôvodný skript ďalej riadi obraz a text tlačidla. Vypnutie: window.ETZ.zvuk=0 */
+(function(){
+var W=window,D=document,Z=W.ETZ||{},au;if(W.__etZv||Z.zvuk===0)return;W.__etZv=1;
+var U='https://cdn.jsdelivr.net/gh/eriktomasak/web-eriktomasak@main/audio/frekvencia-report.mp3';
+/* prázdny zvuk: má všetko, čo pôvodný skript volá, ale nič nehrá */
+function P(){return{value:0,setValueAtTime:function(){},linearRampToValueAtTime:function(){}}}
+function N(){return{gain:P(),frequency:P(),detune:P(),pan:P(),connect:function(){},start:function(){},stop:function(){}}}
+function T(){}T.prototype={state:'running',currentTime:0,destination:{},createGain:N,createOscillator:N,createStereoPanner:N,resume:function(){},close:function(){}};
+D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#play');if(!b||!D.getElementById('disc'))return;
+ if(!au){au=new Audio(U);au.loop=true;au.preload='auto'}
+ if(!au.paused){au.pause();return}
+ var A=W.AudioContext,K=W.webkitAudioContext;W.AudioContext=W.webkitAudioContext=T;setTimeout(function(){W.AudioContext=A;W.webkitAudioContext=K},0);
+ au.currentTime=0;var r=au.play();
+ /* keď sa nahrávka nenačíta, tlačidlo sa vráti do pokoja */
+ if(r&&r.catch)r.catch(function(x){if(x&&x.name==='AbortError')return;au=null;b.click&&setTimeout(function(){if(D.getElementById('play')===b)zhasni(b)},0)})},true);
+function zhasni(b){au={paused:false,pause:function(){au=null}};b.click()}
+addEventListener('pagehide',function(){if(au&&!au.paused)au.pause()});
+})();
