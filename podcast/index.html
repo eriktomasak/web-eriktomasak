@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custom podcast by Erik Tomasak</title>
+<meta name="claude:search" content="Microsite of a custom podcast by Erik Tomasak: a planet of blue dots bursts on scroll until one dot with headphones is left, two animated archery targets compare general advice with an episode made for one person, then a player with a full sample episode, speeds and chapters, a pre-order card and answers. White page, blue accent, in Slovak, English and Spanish.">
+<meta name="description" content="Každý týždeň jedna nová epizóda, asi 20 minút, z tvojej vlastnej mapy. Vypočuj si jednu celú.">
+<link rel="canonical" href="https://www.eriktomasak.com/podcast">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Custom podcast by Erik Tomasak">
+<meta property="og:description" content="Každý týždeň jedna nová epizóda, asi 20 minút, z tvojej vlastnej mapy. Vypočuj si jednu celú.">
+<meta property="og:url" content="https://www.eriktomasak.com/podcast">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/eriktomasak/web-eriktomasak@main/podcast/media/nahlad.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+/* Jeden font: Instrument Sans. Farby: ink / mut / sig + tóny modrej. */
+:root{--bg:#fafbfd;--bg2:#f1f3f7;--panel:#fff;--ink:#0c111c;--mut:#5d6678;--line:#e3e7ee;--sig:#2451ff;--body:'Instrument Sans',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--body);overflow-x:clip}
+::selection{background:var(--sig);color:#fff}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+em{font-style:normal;color:var(--sig)}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+nav{position:fixed;inset:0 0 auto;z-index:50;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+nav .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:650 15px var(--body);margin-right:auto;min-height:44px}
+.brand svg{width:20px;height:20px}
+.jaz{position:relative;display:flex}.jaz select{-webkit-appearance:none;appearance:none;font:600 14px var(--body);font-size:16px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:99px;min-height:44px;padding:0 30px 0 15px;cursor:pointer}
+.jaz::after{content:"";position:absolute;right:14px;top:50%;width:6px;height:6px;border:solid var(--mut);border-width:0 1.6px 1.6px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;font:600 15.5px/1.2 var(--body);text-decoration:none;border-radius:99px;padding:10px 24px;border:1px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:transform .15s;text-align:center}
+.btn:hover{transform:translateY(-1px)}.btn.sig{background:var(--sig);border-color:var(--sig);color:#fff}.btn.ink{background:var(--ink);color:#fff;min-height:44px;font-size:14px;padding:8px 18px;white-space:nowrap}
+#scrolly{position:relative;height:230vh}#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#cv{position:absolute;inset:0;width:100%;height:100%}
+.pTop{position:absolute;left:0;right:0;top:12svh;text-align:center;padding:0 22px;z-index:3;pointer-events:none}
+h1{font:700 clamp(36px,6vw,66px)/1.04 var(--body);letter-spacing:-.035em;margin:0}h1 em{display:block}
+.pTop p{color:var(--mut);font-size:clamp(16px,1.8vw,18.5px);margin:16px auto 0;max-width:44ch;text-wrap:balance}
+.ctae{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;pointer-events:auto}
+#cap{position:absolute;left:0;right:0;top:60%;text-align:center;z-index:3;opacity:0;transition:opacity .5s;pointer-events:none;padding:0 22px}
+#cap b{display:block;font:700 clamp(28px,4.4vw,48px)/1.12 var(--body);letter-spacing:-.03em}#cap span{display:block;margin-top:10px;color:var(--mut);font-size:16px}
+#gauge{position:absolute;right:30px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+#gRail{position:relative;width:1px;height:38vh;background:#8fa5ff}#gRail i{position:absolute;right:-2.5px;width:6px;height:1px;background:#8fa5ff}#gFill{position:absolute;top:0;left:0;width:1px;height:0;background:var(--sig)}#gDot{position:absolute;left:.5px;top:0;width:7px;height:7px;border-radius:50%;background:var(--sig);transform:translate(-50%,-50%)}
+#gVal{font:600 13.5px var(--body);color:var(--sig);white-space:nowrap;font-variant-numeric:tabular-nums}
+/*lišta cookies zo Squarespace sem nepatrí, stránka nič nemeria*/.sqs-cookie-banner-v2,.cookie-banner-mount-point,[class*="cookie-banner"]{display:none!important}
+@media(max-width:640px){#gauge{right:12px}#gRail{height:22vh}#gauge{flex-direction:column-reverse}.brand span{display:none}}
+#hint{display:none}
+section{padding:96px 0}.alt{background:var(--bg2)}
+h2{font-weight:650;letter-spacing:-.028em;line-height:1.08;font-size:clamp(30px,4.4vw,48px);margin:0 0 14px;text-wrap:balance}
+.lede{color:var(--mut);font-size:18px;max-width:56ch;margin:0}
+/* terče */
+.terce{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:38px}
+.terc{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 18px 24px;overflow:hidden}
+.terc svg{width:100%;height:auto;display:block;overflow:visible}
+.terc figcaption{padding:10px 6px 0}.terc b{display:block;font-weight:650;font-size:19px;letter-spacing:-.01em}.terc figcaption span{color:var(--mut);font-size:15.5px}
+.terc text{font:600 15px var(--body);fill:#5d6678;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.terc.my text{fill:var(--sig)}
+.zas{transform-box:fill-box;transform-origin:center}
+.men{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .terc .zas,.terc .men{opacity:0}
+ .terc.bezi .zas{animation:let .5s cubic-bezier(.3,.9,.3,1) both;animation-delay:var(--o)}
+ .terc.bezi .men{animation:men .4s ease both;animation-delay:var(--o)}
+ .terc.bezi .vlna{animation:vlna .9s ease-out both;animation-delay:var(--o)}
+}
+.vlna{opacity:0;transform-box:fill-box;transform-origin:center}
+@keyframes let{0%{opacity:0;transform:scale(7)}60%{opacity:1;transform:scale(.8)}100%{opacity:1;transform:none}}
+@keyframes men{from{opacity:0}to{opacity:1}}
+@keyframes vlna{0%{opacity:0;transform:scale(.3)}45%{opacity:0;transform:scale(.3)}50%{opacity:.5}100%{opacity:0;transform:scale(2.6)}}
+@media(max-width:720px){.terce{grid-template-columns:1fr}.terc text{font-size:18px}}
+/* fotky */
+.foto{padding:0}.foto figure{position:relative;margin:0;height:min(78vh,760px);overflow:hidden;background:#0b1830}.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
+.foto figcaption{position:absolute;left:0;right:0;top:9%;text-align:center;color:#fff;padding:0 22px;font:650 clamp(26px,4vw,44px)/1.12 var(--body);letter-spacing:-.025em;text-wrap:balance}
+/* ukážka */
+.uk{background:#05070d;color:#fff;padding:0;overflow:hidden}
+.uk .dv{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);max-width:1320px;margin:0 auto;align-items:stretch}
+.uk .ob{position:relative;min-height:560px}.uk .ob img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}
+.uk .tx{padding:92px 22px 92px 12px;max-width:620px}.uk em{color:#8fa5ff}.uk .lede{color:#aab2c5;margin-bottom:28px}.uk .pozn{color:#aab2c5;font-size:14.5px;margin:18px 4px 0}
+@media(max-width:860px){.uk .dv{grid-template-columns:minmax(0,1fr)}.uk .ob{min-height:0;height:88vw;max-height:520px}.uk .ob img{-webkit-mask-image:linear-gradient(#000 66%,transparent);mask-image:linear-gradient(#000 66%,transparent)}.uk .tx{padding:0 16px 72px;max-width:none}}
+/* vrstvy */
+.vr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-top:1px solid #cfd5e0}
+.vr div{padding:22px 20px 0 0}.vr h3{margin:0 0 6px;font-size:20px;font-weight:650;letter-spacing:-.015em}.vr p{margin:0;color:var(--mut);font-size:15.5px}
+@media(max-width:860px){.vr{grid-template-columns:1fr 1fr}}@media(max-width:480px){.vr{grid-template-columns:1fr}.vr div{padding:18px 0;border-bottom:1px solid var(--line)}}
+/* predobjednávka */
+.obj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.obj .l{padding:clamp(26px,5vw,56px);align-self:center}.obj img{width:100%;height:100%;min-height:340px;object-fit:cover;object-position:50% 22%;display:block}
+.obj ul{list-style:none;margin:24px 0 28px;padding:0;display:grid;gap:10px}.obj li{padding-left:28px;position:relative}.obj li::before{content:"";position:absolute;left:3px;top:.38em;width:13px;height:7px;border:solid var(--sig);border-width:0 0 2.4px 2.4px;transform:rotate(-45deg)}
+.cena{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 20px}.cena b{font-weight:650;font-size:50px;letter-spacing:-.04em;line-height:1}.cena s{color:var(--mut);font-size:20px}.cena span{flex-basis:100%;color:var(--mut);font-size:15.5px}
+.obj .pozn{color:var(--mut);font-size:14.5px;margin:16px 0 0;max-width:46ch}
+@media(max-width:760px){.obj{grid-template-columns:minmax(0,1fr)}.obj img{height:96vw;max-height:440px;grid-row:1}.obj .btn{width:100%}}
+details.q{border-top:1px solid #cfd5e0}details.q:last-child{border-bottom:1px solid #cfd5e0}details.q summary{cursor:pointer;list-style:none;font-weight:650;font-size:18px;padding:20px 40px 20px 0;position:relative}details.q summary::-webkit-details-marker{display:none}details.q summary::after{content:"+";position:absolute;right:6px;top:14px;font:400 27px var(--body);color:var(--sig)}details.q[open] summary::after{content:"–"}details.q p{margin:0 0 22px;color:var(--mut);max-width:64ch}
+footer{padding:36px 0 60px;color:var(--mut);font-size:14.5px}footer .wrap{display:flex;gap:8px 24px;flex-wrap:wrap}footer a{color:inherit}
+@media(max-width:640px){section{padding:72px 0}.foto,.uk{padding:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
+/* prehrávač epizódy */
+.ph{background:#0c111c;color:#fff;border-radius:22px;padding:26px;display:grid;gap:18px;max-width:100%}
+.ph *{min-width:0}
+.ph .top{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.ph h3{margin:0;font:650 clamp(20px,2.6vw,26px)/1.2 var(--body);letter-spacing:-.02em;text-wrap:balance}
+.ph .kap{margin:0;color:#aab2c5;font-size:15px;min-height:1.5em}
+.ph .lin{position:relative;height:44px;display:flex;align-items:center}
+.ph input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;--p:0%}
+.ph input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:9px;background:linear-gradient(90deg,#8fa5ff var(--p),#2b3348 var(--p))}
+.ph input[type=range]::-moz-range-track{height:5px;border-radius:9px;background:linear-gradient(90deg,#8fa5ff var(--p),#2b3348 var(--p))}
+.ph input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;margin-top:-6.5px;border:0}
+.ph input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:0}
+.ph .cas{display:flex;justify-content:space-between;font:500 13.5px var(--body);color:#aab2c5;font-variant-numeric:tabular-nums;margin-top:-12px}
+.ph .ovl{display:flex;align-items:center;justify-content:center;gap:22px}
+.ph button{font:600 14.5px var(--body);color:#fff;background:transparent;border:0;cursor:pointer;min-height:44px;min-width:44px;border-radius:99px;padding:0}
+.ph button:focus-visible,.ph input:focus-visible{outline:2px solid #8fa5ff;outline-offset:3px}
+.ph .hraj{width:72px;height:72px;background:#fff;color:#0c111c;display:grid;place-items:center}
+.ph .hraj svg{width:28px;height:28px;fill:currentColor}
+.ph .hraj .b{display:none}.ph.ide .hraj .a{display:none}.ph.ide .hraj .b{display:block}
+.ph .skok{width:56px;color:#cfd6e6}
+.ph .rych{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#171e2e;border-radius:99px;padding:4px}
+.ph .rych button{color:#aab2c5}
+.ph .rych button[aria-pressed=true]{background:#fff;color:#0c111c}
+.ph details{border-top:1px solid #232b3e;padding-top:6px}
+.ph summary{cursor:pointer;list-style:none;font:600 14.5px var(--body);color:#cfd6e6;min-height:44px;display:flex;align-items:center;justify-content:space-between}
+.ph summary::-webkit-details-marker{display:none}
+.ph summary::after{content:"+";font-size:20px;color:#8fa5ff}.ph details[open] summary::after{content:"–"}
+.ph ol{list-style:none;margin:0;padding:0;columns:1}
+.ph li button{display:grid;grid-template-columns:52px 1fr;width:100%;text-align:left;border-radius:10px;padding:0 8px;align-items:center;font-weight:500;color:#cfd6e6}
+.ph li button span{color:#aab2c5;font-variant-numeric:tabular-nums}
+.ph li button[aria-current=true]{background:#1b2336;color:#fff}
+.ph .chyba{color:#ffb3ba;font-size:14.5px;margin:0}.ph .chyba:empty{display:none}
+@media(max-width:560px){.ph{padding:20px 16px;border-radius:18px}}
+
+.ph{background:#121828;border:1px solid #232b3e}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-5a8 8 0 0 1 16 0v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="2.6" y="15.5" width="4.2" height="6.4" rx="2" fill="currentColor"/><rect x="17.2" y="15.5" width="4.2" height="6.4" rx="2" fill="currentColor"/></svg><span>Custom podcast</span></a>
+  <span class="jaz"><select id="jazyk" aria-label="Language"><option value="sk">SK</option><option value="en">EN</option><option value="es">ES</option></select></span>
+  <a class="btn ink" href="#objednat" data-t="chcem"></a>
+</div></nav>
+<div id="top"></div>
+<div id="scrolly"><div id="stage">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="pTop"><h1>Custom podcast <em>by Erik Tomasak</em></h1><p data-t="pod"></p>
+    <div class="ctae"><a class="btn sig" href="#ukazka" data-t="pocuvat"></a></div></div>
+  <div id="cap"><b data-t="cap"></b><span data-t="cap2"></span></div>
+  <div id="gauge" aria-hidden="true"><div id="gRail"><div id="gFill"></div><div id="gDot"></div></div><span id="gVal"></span></div>
+  <div id="hint"></div>
+</div></div>
+
+<section id="ako"><div class="wrap">
+  <h2 class="rv" data-h="tH"></h2><p class="lede rv" data-t="tP"></p>
+  <div class="terce">
+    <figure class="terc" id="t1"><svg viewBox="0 0 440 400" role="img"></svg><figcaption><b data-t="t1b"></b><span data-t="t1s"></span></figcaption></figure>
+    <figure class="terc my" id="t2"><svg viewBox="0 0 440 400" role="img"></svg><figcaption><b data-t="t2b"></b><span data-t="t2s"></span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="foto"><figure><img src="media/clovek.jpg" alt="" data-alt="fA" loading="lazy"><figcaption class="rv" data-t="fC"></figcaption></figure></section>
+
+<section class="uk" id="ukazka"><div class="dv">
+  <div class="ob"><img src="media/sofia.jpg" alt="" data-alt="sA" loading="lazy"></div>
+  <div class="tx"><h2 class="rv" data-h="uH"></h2><p class="lede rv" data-t="uP"></p><div id="ph"></div><p class="pozn" data-t="uN"></p></div>
+</div></section>
+
+<section class="alt"><div class="wrap"><h2 class="rv" data-h="vH"></h2><div class="vr rv" id="vr"></div></div></section>
+
+<section id="objednat"><div class="wrap"><div class="obj">
+  <div class="l"><h2 data-h="oH"></h2><ul id="oL"></ul><p class="cena" id="cena"></p><a class="btn sig" id="kup" data-t="oB"></a><p class="pozn" id="oN"></p></div>
+  <img src="media/erik.jpg" alt="Erik Tomasak" loading="lazy">
+</div></div></section>
+
+<section class="alt"><div class="wrap"><h2 class="rv" data-h="qH"></h2><div id="qs" style="margin-top:28px"></div></div></section>
+<footer><div class="wrap"><span>Erik Tomasak · Projector s. r. o.</span><a href="mailto:studio@eriktomasak.com">studio@eriktomasak.com</a><a href="https://www.eriktomasak.com/">eriktomasak.com</a></div></footer>
+
+<script>
+/* ===== texty ===== */
+const KAP=[["Ticho na porade", 0.6], ["Čo sa vlastne stalo", 48.6], ["Kto je projektor", 112.28], ["Hlas, ktorý vie skôr", 198.17], ["Prečo ťa to tak unaví", 282.86], ["Cudzie otázky v tvojej hlave", 366.03], ["Koľko práce je dosť", 435.45], ["Večer áno, ráno nie", 511.93], ["Ako si povedať o pozvanie", 585.58], ["Keď ťa naozaj pozvú", 677.69], ["A čo doma", 756.55], ["Over si to", 835.79], ["Pokus na sedem dní", 900.59], ["Otázka na záver", 968.55]];
+const TX={
+sk:{chcem:'Chcem svoj',pod:'Každý týždeň jedna nová epizóda, z tvojej vlastnej mapy. Seriál, v ktorom hráš hlavnú rolu ty.',pocuvat:'Vypočuť celú epizódu',
+ cap:'Z 8,2 miliardy ľudí je o tebe.',cap2:'Iba o tebe.',
+ tH:'Väčšina rád mieri na všetkých. <em>Táto na teba.</em>',tP:'Aj všeobecná rada niekedy trafí. Lenže ty vopred nevieš, ktorá z nich to bude.',
+ m:['Typológie','Horoskop','Numerológia','Enneagram','Motivačná kniha','Ranná rutina','16 osobností'],e:'Tvoja epizóda',
+ t1b:'Rady pre všetkých',t1s:'Široký rozptyl. Niečo ti sadne, zvyšok ide vedľa.',t2b:'Podcast z tvojej mapy',t2s:'Jeden človek, jedna mapa, každá epizóda do stredu.',
+ a1:'Terč so zásahmi roztrúsenými po celej ploche, niekoľko z nich je v strede',a2:'Terč, na ktorom sú všetky zásahy v strede',
+ fC:'Jedna epizóda. Jeden poslucháč.',fA:'Človek so slúchadlami stojí sám na zakrivenom povrchu pod tmavomodrou oblohou',sA:'Žena so slúchadlami počúva so zavretými očami',
+ uH:'Vypočuj si jednu <em>celú</em>',uP:'Sofia vidí chyby skôr než ostatní. Keď ich povie, v miestnosti je ticho. O desať minút to isté povie kolega a všetci prikyvujú.',
+ uT:'Rada, ktorú nikto nepočul',uS:'',uN:'Sofia je vymyslená poslucháčka, jej mapa je vypočítaná naozaj. Číta digitálna kópia môjho hlasu.',
+ vH:'Z čoho tvoja epizóda vzniká',v:[['Tvoja mapa','Vypočítaná z dátumu, času a miesta narodenia. Ukazuje, ako sa rozhoduješ a odkiaľ berieš silu.'],['Tvoj týždeň','Čo sa práve deje na oblohe v miestach, ktoré máš na mape.'],['Tvoj život','Situácie, ktoré poznáš: porada, večer doma, správa bez odpovede.'],['Tvoja odpoveď','Na konci je jedna otázka. Odpovieš vetou a ďalšia epizóda s ňou pracuje.']],
+ oH:'Tvoj vlastný podcast',oL:['Každý týždeň jedna nová epizóda, asi 20 minút','Vlastná súkromná stránka s prehrávačom','V tvojom jazyku: slovensky, anglicky, španielsky'],
+ c:'33,15 €',s:'39 €',cm:'mesačne prvé 3 mesiace, zľava 15%. Potom 39 €.',c0:'39 €',cm0:'mesačne. Zrušíš kedykoľvek.',oB:'Predobjednať, dnes 0 €',
+ n:'Začíname koncom januára s 15 ľuďmi. Prvá platba odíde o 30 dní, zrušíš kedykoľvek. Zľava platí do 31. januára.',n0:'Začíname s 15 ľuďmi. Prvá platba odíde o 30 dní, zrušíš kedykoľvek.',
+ qH:'Na rovinu',q:[['Čo je to tá mapa?','Human Design. Mapa vypočítaná z dátumu, času a miesta tvojho narodenia. Ukazuje, čo je v tebe stále rovnaké a čo sa mení podľa toho, s kým práve si. Napríklad prečo máš večer po stretnutí chuť byť sám, hoci ti tam bolo dobre.'],['Musím tomu veriť?','Nie. Mapa je nástroj na pozorovanie seba. Všetko, čo v epizóde počuješ, si overíš na vlastnom živote. Keď niečo nesedí, napíšeš mi to a ďalšia epizóda s tým počíta.'],['Kto epizódy vyrába?','Ja, Erik Tomasak. 20 rokov fotím ľudí a od roku 2021 sa venujem Human Designu. Scenár aj hlas vznikajú s pomocou AI, podklad z tvojej mapy a kontrola sú moje.'],['Kde ich budem počúvať?','V telefóne. Dostaneš vlastnú stránku s prehrávačom, otvoríš ju a stlačíš play. Nič neinštaluješ.'],['Čo sa stane s mojimi údajmi?','Dátum, čas a miesto narodenia použijem iba na výpočet mapy a tvorbu epizód. Nepredávam ich. Na jeden e-mail ich zmažem.'],['Ako to zruším?','Jedným e-mailom na studio@eriktomasak.com.']],
+ p:{des:',',posun:'Miesto v epizóde',spat:'Späť o 15 sekúnd',vpred:'Dopredu o 15 sekúnd',rychlost:'Rýchlosť prehrávania',kapitoly:'Časti epizódy',hraj:'Prehrať',pauza:'Pozastaviť',chyba:'Nahrávka sa nenačítala. Skontroluj internet a skús to znova.'}},
+en:{chcem:'I want mine',pod:'One new episode every week, made from your own chart. A series in which you play the lead.',pocuvat:'Play a sample',
+ cap:'Out of 8.2 billion people, it is about you.',cap2:'Only you.',
+ tH:'Most advice is aimed at everyone. <em>This is aimed at you.</em>',tP:'General advice hits the mark sometimes. You just never know in advance which piece it will be.',
+ m:['Typologies','Horoscope','Numerology','Enneagram','Motivational book','Morning routine','16 personalities'],e:'Your episode',
+ t1b:'Advice for everyone',t1s:'A wide spread. Some of it fits you, the rest lands beside you.',t2b:'A podcast from your chart',t2s:'One person, one chart, every episode in the centre.',
+ a1:'A target with hits scattered all over it, a few of them in the centre',a2:'A target with every hit in the centre',
+ fC:'One episode. One listener.',fA:'A person with headphones stands alone on a curved surface under a dark blue sky',sA:'A woman with headphones listens with her eyes closed',
+ uH:'Hear how it <em>sounds</em>',uP:'This is the opening of an episode about me, Erik. You will hear how closely it can speak to one person.',
+ uT:'You have the starter. The finish comes from outside.',uS:'Opening of an episode, 1:27',uN:'Read by a digital copy of my voice. A full 17-minute episode is available in Slovak.',
+ vH:'What your episode is made from',v:[['Your chart','Calculated from your date, time and place of birth. It shows how you decide and where your energy comes from.'],['Your week','What is happening in the sky right now, in the places you have on your chart.'],['Your life','Situations you know: a meeting, an evening at home, a message left unanswered.'],['Your reply','There is one question at the end. You answer in a sentence and the next episode works with it.']],
+ oH:'Your own podcast',oL:['One new episode every week, about 20 minutes','Your own private page with a player','In your language: English, Spanish or Slovak'],
+ c:'€33.15',s:'€39',cm:'a month for the first 3 months, 15% off. Then €39.',c0:'€39',cm0:'a month. Cancel any time.',oB:'Pre-order, pay €0 today',
+ n:'We start at the end of January with 15 people. The first payment is taken in 30 days, cancel any time. The discount ends on January 31.',n0:'We start with 15 people. The first payment is taken in 30 days, cancel any time.',
+ qH:'Straight answers',q:[['What is this chart?','Human Design. A chart calculated from your date, time and place of birth. It shows what stays the same in you and what changes depending on who you are with. For example, why you want to be alone after an evening you enjoyed.'],['Do I have to believe in it?','No. The chart is a tool for observing yourself. You check everything you hear against your own life. When something does not fit, you tell me and the next episode takes it into account.'],['Who makes the episodes?','I do, Erik Tomasak. I have photographed people for 20 years and worked with Human Design since 2021. The script and the voice are made with the help of AI. The reading of your chart and the final check are mine.'],['Where will I listen?','On your phone. You get your own page with a player, open it and press play. Nothing to install.'],['What happens to my data?','I use your date, time and place of birth only to calculate the chart and make the episodes. I do not sell them. One email and I delete them.'],['How do I cancel?','With one email to studio@eriktomasak.com.']],
+ p:{des:'.',posun:'Position in the episode',spat:'Back 15 seconds',vpred:'Forward 15 seconds',rychlost:'Playback speed',kapitoly:'Parts of the episode',hraj:'Play',pauza:'Pause',chyba:'The recording did not load. Check your connection and try again.'}},
+es:{chcem:'Quiero el mío',pod:'Cada semana un episodio nuevo, hecho a partir de tu propia carta. Una serie en la que el papel principal es tuyo.',pocuvat:'Escuchar una muestra',
+ cap:'De 8.200 millones de personas, trata de ti.',cap2:'Solo de ti.',
+ tH:'Casi todos los consejos apuntan a todo el mundo. <em>Este apunta a ti.</em>',tP:'Un consejo general a veces acierta. Lo malo es que nunca sabes de antemano cuál será.',
+ m:['Tipologías','Horóscopo','Numerología','Eneagrama','Libro de motivación','Rutina matinal','16 personalidades'],e:'Tu episodio',
+ t1b:'Consejos para todos',t1s:'Mucha dispersión. Algo te encaja, el resto cae al lado.',t2b:'Un pódcast a partir de tu carta',t2s:'Una persona, una carta, cada episodio en el centro.',
+ a1:'Una diana con impactos repartidos por toda la superficie, algunos en el centro',a2:'Una diana con todos los impactos en el centro',
+ fC:'Un episodio. Un solo oyente.',fA:'Una persona con auriculares, sola sobre una superficie curva bajo un cielo azul oscuro',sA:'Una mujer con auriculares escucha con los ojos cerrados',
+ uH:'Escucha cómo <em>suena</em>',uP:'Es el comienzo de un episodio sobre mí, Erik. Oirás lo cerca que puede hablarle a una sola persona.',
+ uT:'Tienes el arranque. El final llega de fuera.',uS:'Comienzo de un episodio, 1:33',uN:'Lo lee una copia digital de mi voz. Hay un episodio completo de 17 minutos en eslovaco.',
+ vH:'De qué está hecho tu episodio',v:[['Tu carta','Calculada a partir de la fecha, la hora y el lugar de tu nacimiento. Muestra cómo decides y de dónde sacas la energía.'],['Tu semana','Lo que pasa ahora en el cielo, en los lugares que tienes en tu carta.'],['Tu vida','Situaciones que conoces: una reunión, una noche en casa, un mensaje sin respuesta.'],['Tu respuesta','Al final hay una pregunta. Respondes con una frase y el siguiente episodio parte de ahí.']],
+ oH:'Tu propio pódcast',oL:['Cada semana un episodio nuevo, de unos 20 minutos','Tu página privada con reproductor','En tu idioma: español, inglés o eslovaco'],
+ c:'33,15 €',s:'39 €',cm:'al mes los 3 primeros meses, 15% de descuento. Después 39 €.',c0:'39 €',cm0:'al mes. Cancela cuando quieras.',oB:'Reservar, hoy pagas 0 €',
+ n:'Empezamos a finales de enero con 15 personas. El primer cobro se hace en 30 días y cancelas cuando quieras. El descuento vale hasta el 31 de enero.',n0:'Empezamos con 15 personas. El primer cobro se hace en 30 días y cancelas cuando quieras.',
+ qH:'Sin rodeos',q:[['¿Qué es esa carta?','Human Design. Una carta calculada a partir de la fecha, la hora y el lugar de tu nacimiento. Muestra qué hay en ti que siempre es igual y qué cambia según con quién estés. Por ejemplo, por qué te apetece estar a solas después de una noche que te ha gustado.'],['¿Tengo que creer en ello?','No. La carta es una herramienta para observarte. Todo lo que oyes lo compruebas en tu propia vida. Si algo no encaja, me lo dices y el siguiente episodio lo tiene en cuenta.'],['¿Quién hace los episodios?','Yo, Erik Tomasak. Llevo 20 años fotografiando a personas y trabajo con Human Design desde 2021. El guion y la voz se hacen con ayuda de IA. La lectura de tu carta y la revisión final son mías.'],['¿Dónde los escucharé?','En el móvil. Recibes tu propia página con reproductor, la abres y le das al play. No instalas nada.'],['¿Qué pasa con mis datos?','Uso la fecha, la hora y el lugar de nacimiento solo para calcular la carta y hacer los episodios. No los vendo. Con un correo los borro.'],['¿Cómo lo cancelo?','Con un correo a studio@eriktomasak.com.']],
+ p:{des:',',posun:'Punto del episodio',spat:'15 segundos atrás',vpred:'15 segundos adelante',rychlost:'Velocidad',kapitoly:'Partes del episodio',hraj:'Reproducir',pauza:'Pausa',chyba:'La grabación no se ha cargado. Revisa la conexión e inténtalo otra vez.'}}};
+const ZVUK={sk:['media/sofia-epizoda-1.mp3',1017.91],en:['media/ukazka-en.mp3',87],es:['media/ukazka-es.mp3',93]};
+const KUP={sk:'4gM4gAbbDc2r9cG3DF6Ri0x',en:'cNi8wQ6Vnc2ragK0rt6Ri0y',es:'cNidRa3Jb0jJ88C7TV6Ri0z'};
+const JAZ={loc:'sk-SK'},$=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+/* Prehrávač epizódy: kapitoly, ±15 s, rýchlosť 1 až 2×, pamätá si miesto aj rýchlosť.
+   Prehravac(element, {src, nazov, kapitoly:[[názov, sekunda]], dlzka, kluc, t:{texty}}) */
+function Prehravac(el,o){
+  const R=[1,1.25,1.5,1.75,2],t=o.t,de=(n)=>String(n).replace('.',t.des||',');
+  const f=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  const mem={g(k){try{return localStorage.getItem(o.kluc+k)}catch(e){return null}},s(k,v){try{localStorage.setItem(o.kluc+k,v)}catch(e){}}};
+  const e=(n,a={},...d)=>{const x=document.createElement(n);for(const k in a)k in x&&k!=='list'?x[k]=a[k]:x.setAttribute(k,a[k]);x.append(...d);return x};
+  const au=e('audio',{preload:'metadata',src:o.src});
+  const h=e('h3',{textContent:o.nazov}),kap=e('p',{className:'kap'});
+  const r=e('input',{type:'range',min:0,max:1000,value:0,step:1});r.setAttribute('aria-label',t.posun);
+  const c1=e('span',{textContent:'0:00'}),c2=e('span',{textContent:f(o.dlzka)});
+  const hr=e('button',{type:'button',className:'hraj'});hr.innerHTML='<svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>';
+  const sk=(n)=>{const b=e('button',{type:'button',className:'skok',textContent:(n<0?'−':'+')+'15 s'});b.setAttribute('aria-label',n<0?t.spat:t.vpred);b.onclick=()=>chod(au.currentTime+n);return b};
+  const ry=e('div',{className:'rych',role:'group'});ry.setAttribute('aria-label',t.rychlost);
+  const rb=R.map(v=>{const b=e('button',{type:'button',textContent:de(v)+'×'});b.onclick=()=>rychlost(v,1);ry.append(b);return b});
+  const ch=e('p',{className:'chyba'});ch.setAttribute('role','alert');
+  let lb=[];el.replaceChildren();el.classList.add('ph');
+  el.append(h,kap,e('div',{},e('div',{className:'lin'},r),e('div',{className:'cas'},c1,c2)),e('div',{className:'ovl'},sk(-15),hr,sk(15)),ry,ch);
+  if(o.kapitoly.length){const l=e('ol');lb=o.kapitoly.map(k=>{const b=e('button',{type:'button'},e('span',{textContent:f(k[1])}),k[0]);b.onclick=()=>{chod(k[1]);hraj()};l.append(e('li',{},b));return b});
+    const d=e('details',{open:!!o.otvorene},e('summary',{textContent:t.kapitoly}),l);el.append(d)}
+  el.append(au);
+  let D=o.dlzka,cakaj=null;
+  function chod(s){s=Math.min(D-.3,Math.max(0,s));if(au.readyState<1){cakaj=s;if(au.preload==='none'){au.preload='metadata';au.load()}}else au.currentTime=s;kresli(s)}
+  function rychlost(v,u){au.playbackRate=au.defaultPlaybackRate=v;rb.forEach((b,i)=>b.setAttribute('aria-pressed',R[i]===v));if(u)mem.s('r',v)}
+  function hraj(){document.querySelectorAll('audio').forEach(a=>a!==au&&a.pause());ch.textContent='';const p=au.play();if(p)p.catch(x=>{if(x.name!=='AbortError')ch.textContent=t.chyba})}
+  function kresli(s){if(s==null)s=cakaj??au.currentTime;r.value=s/D*1000;r.style.setProperty('--p',s/D*100+'%');r.setAttribute('aria-valuetext',f(s));c1.textContent=f(s);c2.textContent='−'+f((D-s));
+    let k=-1;o.kapitoly.forEach((x,i)=>{if(s>=x[1]-.6)k=i});if(o.kapitoly.length)kap.textContent=o.kapitoly[Math.max(0,k)][0];else kap.textContent=o.pod||'';lb.forEach((b,i)=>b.setAttribute('aria-current',i===Math.max(0,k)))}
+  let ul=0;
+  hr.onclick=()=>au.paused?hraj():au.pause();
+  r.oninput=()=>chod(r.value/1000*D);
+  au.onloadedmetadata=()=>{if(isFinite(au.duration))D=au.duration;if(cakaj!=null){au.currentTime=cakaj;cakaj=null}rychlost(+mem.g('r')||1);kresli()};
+  au.ontimeupdate=()=>{kresli();if(Math.abs(au.currentTime-ul)>4){ul=au.currentTime;mem.s('t',ul)}};
+  au.onplay=()=>{el.classList.add('ide');hr.setAttribute('aria-label',t.pauza)};
+  au.onpause=()=>{el.classList.remove('ide');hr.setAttribute('aria-label',t.hraj);mem.s('t',au.currentTime)};
+  au.onended=()=>{mem.s('t',0);au.currentTime=0};
+  au.onerror=()=>{ch.textContent=t.chyba};
+  hr.setAttribute('aria-label',t.hraj);rychlost(R.includes(+mem.g('r'))?+mem.g('r'):1);
+  const z=+mem.g('t')||0;if(z>5&&z<D-15)chod(z);else kresli(0);
+  if('mediaSession'in navigator)au.addEventListener('play',()=>{try{navigator.mediaSession.metadata=new MediaMetadata({title:o.nazov,artist:'Erik Tomasak'});navigator.mediaSession.setActionHandler('seekbackward',()=>chod(au.currentTime-15));navigator.mediaSession.setActionHandler('seekforward',()=>chod(au.currentTime+15))}catch(e){}});
+  return{stop(){au.pause();au.removeAttribute('src');au.load()},au}
+}
+
+/* ===== terče ===== */
+function terc(svg,hod,mena,modry){
+  const X=220,Y=196,K=modry?['#eef2ff','#fff','#dfe6ff','#fff','#2451ff']:['#f1f3f7','#fff','#e6eaf1','#fff','#c3cad8'];
+  let s='';[170,136,102,66,32].forEach((r,i)=>s+=`<circle cx="${X}" cy="${Y}" r="${r}" fill="${K[i]}" stroke="${modry?'#c6d1ff':'#d9dee8'}" stroke-width="1"/>`);
+  hod.forEach(([x,y,o])=>{const c=modry?'#fff':'#0c111c';
+    if(modry)s+=`<circle class="vlna" style="--o:${o}s" cx="${X+x}" cy="${Y+y}" r="30" fill="none" stroke="#2451ff" stroke-width="2"/>`;
+    s+=`<circle class="zas" style="--o:${o}s" cx="${X+x}" cy="${Y+y}" r="${modry?5.5:6}" fill="${c}"${modry?' stroke="#0c111c" stroke-width="2.4"':' stroke="#fff" stroke-width="1.6"'}/>`});
+  mena.forEach(([t,x,y,o,k])=>s+=`<text class="men" style="--o:${o}s" x="${X+x}" y="${Y+y}" text-anchor="${k||'middle'}"></text>`);
+  svg.innerHTML=s;svg.querySelectorAll('text').forEach((e,i)=>e.textContent=mena[i][0]);
+}
+function kresliTerce(t){
+  /* každá metóda = salva piatich šípov; dve skončia v strede, zvyšok je roztrúsený */
+  const S=[[-8,-10],[-120,-88],[-62,-112],[-150,-20],[-92,-48], [14,9],[96,-118],[48,-76],[136,-64],[82,-36], [-176,74],[-104,40],[-74,86],[-132,112],[-40,58], [168,46],[112,18],[60,52],[142,96],[92,92], [-12,142],[22,112],[-54,152],[66,150],[6,172]];
+  terc($('#t1 svg'),S.map((p,i)=>[p[0],p[1],+(.15+Math.floor(i/5)*.42+(i%5)*.07).toFixed(2)]),
+    [[t.m[0],-122,-106,.5],[t.m[1],112,-136,.9],[t.m[2],-128,136,1.3],[t.m[3],138,120,1.8],[t.m[4],0,194,2.2],[t.m[5],130,-6,1.0],[t.m[6],-122,6,.6]]);
+  terc($('#t2 svg'),[[-9,-8],[8,-11],[11,7],[-7,10],[1,0]].map((p,i)=>[p[0],p[1],+(.3+i*.55).toFixed(2)]),[[t.e,0,-44,.6]],1);
+  $('#t1 svg').setAttribute('aria-label',t.a1);$('#t2 svg').setAttribute('aria-label',t.a2);
+}
+/* ===== jazyk ===== */
+let prehr=null;
+function jazyk(l,uloz){
+  if(!TX[l])l='en';const t=TX[l],zl=Date.now()<Date.UTC(2027,0,31,23,59);
+  document.documentElement.lang=l;JAZ.loc={sk:'sk-SK',en:'en-US',es:'es-ES'}[l];$('#jazyk').value=l;
+  $$('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$$('[data-h]').forEach(e=>e.innerHTML=t[e.dataset.h]);$$('[data-alt]').forEach(e=>e.alt=t[e.dataset.alt]);
+  $('#vr').innerHTML=t.v.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');$('#oL').innerHTML=t.oL.map(x=>`<li>${x}</li>`).join('');
+  $('#cena').innerHTML=zl?`<b>${t.c}</b><s>${t.s}</s><span>${t.cm}</span>`:`<b>${t.c0}</b><span>${t.cm0}</span>`;$('#oN').textContent=zl?t.n:t.n0;
+  $('#kup').href='https://buy.stripe.com/'+KUP[l]+'?locale='+l+'&client_reference_id=q1_predobjednavka'+(l==='sk'?'':'_'+l)+(zl?'&prefilled_promo_code=PODCAST15':'');
+  $('#qs').innerHTML=t.q.map(x=>`<details class="q"><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('');
+  kresliTerce(t);if(prehr)prehr.stop();
+  prehr=Prehravac($('#ph'),{src:ZVUK[l][0],dlzka:ZVUK[l][1],nazov:t.uT,pod:t.uS,kapitoly:l==='sk'?KAP:[],kluc:'cp-'+l+'-',t:t.p});
+  if(uloz)try{localStorage.cpLang=l}catch(e){}
+  dispatchEvent(new Event('scroll'));
+}
+(function(){
+  let v=window.__CPL||new URLSearchParams(location.search).get('lang');
+  if(!v)try{v=localStorage.cpLang}catch(e){}
+  if(!v){const b=(navigator.languages||[navigator.language||'sk']).map(x=>x.slice(0,2).toLowerCase());v=b.map(x=>x==='cs'?'sk':x).find(x=>TX[x])||'en'}
+  jazyk(v);$('#jazyk').onchange=e=>jazyk(e.target.value,1);
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px',threshold:.06});$$('.rv').forEach(e=>io.observe(e));
+  /* salva sa zopakuje pri každom návrate na terč */
+  const it=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('bezi',e.isIntersecting||(e.target.classList.contains('bezi')&&e.intersectionRatio>0))}),{threshold:[0,.45]});$$('.terc').forEach(e=>it.observe(e));
+})();
+</script>
+<script>
+/* ===== hero: časticová planéta ===== */
+(function(){
+  const cv=document.getElementById('cv'),x=cv.getContext('2d');
+  const hint=document.getElementById('hint'),cap=document.getElementById('cap');
+  const scrolly=document.getElementById('scrolly');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+  const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(99);
+
+  /* bodky na guli: fibonacciho špirála = rovnomerné a pritom každá iná */
+  const N=2600, P=[];
+  const GA=Math.PI*(3-Math.sqrt(5));
+  for(let i=0;i<N;i++){
+    const t=(i+.5)/N, y=1-2*t, r=Math.sqrt(1-y*y), a=GA*i;
+    /* smer rozletu: von od stredu + vlastná odchýlka a rýchlosť */
+    const da=rnd()*6.283, dm=.55+rnd()*1.15, swirl=(rnd()-.5)*1.6;
+    P.push({
+      x:Math.cos(a)*r, y, z:Math.sin(a)*r,
+      s:.6+rnd()*1.5,              /* unikátna veľkosť */
+      l:36+rnd()*26,               /* unikátna svetlosť */
+      sat:48+rnd()*28,             /* unikátna sýtosť */
+      w1:.4+rnd()*1.1,w2:.4+rnd()*1.1, /* vlastné chvenie */
+      tw:rnd()*6.283,              /* fáza zažmurkania */
+      da,dm,swirl
+    });
+  }
+  /* ambientné bodky po celej ploche: 4 hĺbkové vrstvy s paralaxou */
+  const AMB=[];for(let i=0;i<240;i++)AMB.push({x:rnd(),y:rnd(),l:i%4,s:.5+rnd()*1.3,tw:rnd()*6.283});
+  const wrap=(v,n)=>((v%n)+n)%n;
+  const HERO=Math.floor(N*(.15+Math.random()*.7)); /* náš človek – pri každom načítaní iný */
+
+  let W=0,H=0,dpr=1;
+  function size(){
+    dpr=Math.min(2,devicePixelRatio||1);
+    W=innerWidth;H=innerHeight;
+    cv.width=W*dpr;cv.height=H*dpr;
+    x.setTransform(dpr,0,0,dpr,0,0);
+  }
+  size();addEventListener('resize',size);
+
+  /* počítadlo */
+  const gRail=document.getElementById('gRail'),gFill=document.getElementById('gFill'),
+        gDot=document.getElementById('gDot'),gVal=document.getElementById('gVal');
+  for(let i=1;i<10;i++){const tI=document.createElement('i');tI.style.top=(i*10)+'%';gRail.appendChild(tI)}
+  const fmt=n=>Math.round(n).toLocaleString(JAZ.loc).replace(/\u00a0/g,'\u2009');
+
+  let p=0,sy=0,spin=0,spinV=0,lastSY=(typeof scrollY!=='undefined'?scrollY:0),lastT=0;
+  const onScroll=()=>{
+    const r=scrolly.getBoundingClientRect();
+    p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+    hint.style.opacity=p>.04?0:1;
+    cap.style.opacity=p>.52?1:0;
+    /* zotrvačník: rýchlosť scrollu roztáča planétu, potom dobieha */
+    sy=scrollY;const dsy=sy-lastSY;lastSY=sy;
+    spinV=Math.max(-.6,Math.min(.6,spinV+dsy*.00045));
+    /* logaritmický zostup: 8,2 mld → 1 */
+    const gp=ease(Math.min(1,p/.86));
+    const val=Math.max(1,Math.pow(8.2e9,1-gp));
+    gVal.textContent=val<2?'1':fmt(val);
+    gFill.style.height=(gp*100)+'%';
+    gDot.style.top=(gp*100)+'%';
+  };
+  addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  function draw(now){
+    const t=now*.001;
+    const dt=Math.min(.06,(now-lastT)*.001||.016);lastT=now;
+    spin+=spinV*dt*2.2;spinV*=Math.pow(.90,dt*60);
+    x.clearRect(0,0,W,H);
+    /* vrstvy v pozadí */
+    for(const o of AMB){
+      const par=[.03,.06,.10,.15][o.l];
+      const px=wrap(o.x*W+t*(2+o.l*3)+spin*40*(1+o.l),W);
+      const py=wrap(o.y*H-sy*par,H);
+      const a=(.045+o.l*.03)*(.7+.3*Math.sin(t*.8+o.tw))*(1+ease(Math.min(1,p/.38))*.6);
+      x.fillStyle=`hsl(228 45% 62% / ${a.toFixed(3)})`;
+      x.beginPath();x.arc(px,py,o.s*(.6+o.l*.3),0,6.283);x.fill();
+    }
+    const cx=W/2, cy=H*.67;
+    const R=Math.min(W,H)*.24;
+    const ex=ease(Math.min(1,p/.38));          /* rozlet */
+    const rot=t*.12*(1-ex*.88)+spin;                /* rotácia sa rozpadom takmer zastaví */
+    const tilt=-.38;                            /* sklon zemskej osi */
+    const sinT=Math.sin(tilt),cosT=Math.cos(tilt);
+    const fly=ex*Math.max(W,H)*.62;
+    /* nas clovek: najprv straten v dave (toci sa s gulou), rozletom sa vynori a doleti */
+    let hx,hy;{
+      const o=P[HERO];
+      const bl=ease(Math.min(1,ex*1.6));
+      const cr0=Math.cos(rot), sr0=Math.sin(rot);
+      const x1=o.x*cr0+o.z*sr0, z1=-o.x*sr0+o.z*cr0;
+      const yr=o.y*cosT-z1*sinT, zr=o.y*sinT+z1*cosT;
+      const pr=1/(1.9-zr*.9);
+      const rx=cx+x1*R*1.9*pr, ry=cy+yr*R*1.9*pr;        /* v dave */
+      const ys=o.y*cosT-o.z*sinT, zs=o.y*sinT+o.z*cosT;
+      const ps=1/(1.9-zs*.9);
+      const sxp=cx+o.x*R*1.9*ps, syp=cy+ys*R*1.9*ps;     /* pokojny bod */
+      hx=rx+(sxp-rx)*bl; hy=ry+(syp-ry)*bl;
+      if(ex>0){
+        const ang=Math.atan2(hy-cy,hx-cx)+o.swirl*ex;
+        const d=o.dm*fly*.8;
+        hx+=Math.cos(ang+o.da*.25)*d*ex; hy+=Math.sin(ang+o.da*.25)*d*ex;
+      }
+    }
+    for(let i=0;i<N;i++){
+      const o=P[i];
+      /* rotácia okolo osi Y + náklon */
+      const cr=Math.cos(rot), sr=Math.sin(rot);
+      const x1=o.x*cr+o.z*sr, z1=-o.x*sr+o.z*cr, y1=o.y;
+      const y2=y1*cosT-z1*sinT, z2=y1*sinT+z1*cosT;
+      /* projekcia */
+      const persp=1/(1.9-z2*.9);
+      let sx=cx+x1*R*1.9*persp, sy=cy+y2*R*1.9*persp;
+      /* rozlet: von zo stredu + vlastný uhol + špirála */
+      if(ex>0){
+        const ang=Math.atan2(sy-cy,sx-cx)+o.swirl*ex;
+        const d=o.dm*fly;
+        sx+=Math.cos(ang+o.da*.25)*d*ex;
+        sy+=Math.sin(ang+o.da*.25)*d*ex;
+      }
+      /* šum: každá bodka sa jemne chveje vlastným rytmom */
+      sx+=Math.sin(t*o.w1+o.tw*3)*1.4;
+      sy+=Math.cos(t*o.w2+o.tw*2)*1.4;
+      const depth=(z2+1)/2;                     /* 0 vzadu, 1 vpredu */
+      const tw=.72+.28*Math.sin(t*2+o.tw);      /* jemné dýchanie jasu */
+      if(i===HERO)continue;
+      const al=(0.28+depth*.6)*tw*(1-ex*.74);
+      if(al<=.01)continue;
+      x.fillStyle=`hsl(228 ${o.sat}% ${o.l}% / ${al.toFixed(3)})`;
+      const rr=o.s*(.7+depth*.9)*(1+ex*.3);
+      x.beginPath();x.arc(sx,sy,rr,0,6.283);x.fill();
+    }
+    /* náš človek: na začiatku nenápadný v dave, rozpadom rastie, žiari a dopluje do stredu */
+    const out=ease((p-.86)/.14);                      /* odchod: +30 % a do stratena */
+    const hr=(2.4+ex*6.8)*(1+out*.8), pulse=1+Math.sin(t*2.6)*.1*ex;
+    const gx=hx+(cx-hx)*ex, gy=hy+(H*.5-hy)*ex;
+    x.save();x.globalAlpha=1-out;
+    if(ex>.02){
+      const glow=x.createRadialGradient(gx,gy,0,gx,gy,hr*4.6*pulse);
+      glow.addColorStop(0,`rgba(36,81,255,${(.22*ex).toFixed(3)})`);glow.addColorStop(1,'rgba(36,81,255,0)');
+      x.fillStyle=glow;x.beginPath();x.arc(gx,gy,hr*4.6*pulse,0,6.283);x.fill();
+    }
+    x.fillStyle='#2451ff';
+    x.beginPath();x.arc(gx,gy,hr*pulse,0,6.283);x.fill();
+    /* slúchadlá: spadnú zhora a objímu bodku */
+    const hp=ease((p-.44)/.10);
+    if(hp>0){
+      const drop=(1-hp)*(1-hp)*hr*10;
+      const rB=hr*1.85*pulse;
+      x.save();x.globalAlpha=hp*(1-out);x.translate(gx,gy-drop);
+      x.strokeStyle='#0c111c';x.lineCap='round';x.lineWidth=hr*.36;
+      x.beginPath();x.arc(0,0,rB,Math.PI*1.12,Math.PI*1.88);x.stroke();
+      x.fillStyle='#0c111c';
+      for(const s of[-1,1]){
+        const a=Math.PI*(1.5+s*.38);
+        x.save();x.translate(Math.cos(a)*rB,Math.sin(a)*rB);x.rotate(s*.42);
+        const w=hr*.64,h=hr*1.34;
+        if(x.roundRect){x.beginPath();x.roundRect(-w/2,-h*.28,w,h,w/2);x.fill()}
+        else{x.beginPath();x.ellipse(0,h*.22,w/2,h/2,0,0,6.283);x.fill()}
+        x.restore();
+      }
+      x.restore();
+    }
+    x.restore();
+    requestAnimationFrame(draw);
+  }
+  if(reduce){
+    /* bez animácie: jeden statický záber */
+    const staticDraw=()=>{const keep=requestAnimationFrame;window.requestAnimationFrame=()=>0;draw(0);window.requestAnimationFrame=keep;};
+    staticDraw();addEventListener('scroll',staticDraw,{passive:true});addEventListener('resize',staticDraw);
+  } else requestAnimationFrame(draw);
+})();
+
+
+</script>
+</body>
+</html>
